@@ -35,13 +35,6 @@ const {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <!-- Set theme before paint to avoid a flash. -->
-    <script is:inline>
-      (() => {
-        const t = localStorage.getItem('gharit-theme');
-        if (t) document.documentElement.dataset.theme = t;
-      })();
-    </script>
   </head>
   <body>
     {!bare && <Header />}

@@ -17,6 +17,8 @@ export default {
         'accent-strong': 'rgb(var(--c-accent-strong) / <alpha-value>)',
         ochre: 'rgb(var(--c-ochre) / <alpha-value>)',
         sand: 'rgb(var(--c-ochre) / <alpha-value>)',
+        deep: 'rgb(var(--c-deep) / <alpha-value>)',
+        sky: 'rgb(var(--c-sky) / <alpha-value>)',
       },
       fontFamily: {
         display: ['Fraunces', 'Georgia', 'serif'],
