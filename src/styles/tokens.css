@@ -142,6 +142,50 @@ a { color: inherit; text-decoration: none; }
   .animate-\[spin_28s_linear_infinite\] { animation: none !important; }
 }
 
+/* Lenis smooth scroll */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Scroll reveal */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(2.2rem);
+  transition:
+    opacity 0.9s var(--ease),
+    transform 1s var(--ease);
+  transition-delay: calc(var(--i, 0) * 90ms);
+  will-change: opacity, transform;
+}
+[data-reveal='scale'] { transform: scale(0.94); }
+[data-reveal='left'] { transform: translateX(-2.5rem); }
+[data-reveal='right'] { transform: translateX(2.5rem); }
+[data-reveal].is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1; transform: none; transition: none; }
+}
+
+/* Drag slider */
+[data-drag] {
+  cursor: grab;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+[data-drag]::-webkit-scrollbar { display: none; }
+[data-drag].is-dragging { cursor: grabbing; scroll-behavior: auto; }
+[data-drag] > * { scroll-snap-align: start; }
+
+/* Pinned horizontal gallery: native drag-scroll unless JS pins it */
+[data-hscroll] .track-scroll { overflow-x: auto; }
+[data-hscroll].is-pinned .track-scroll { overflow: hidden; }
+
+/* Animated fabric wave divider */
+@keyframes wave-x { to { transform: translateX(-50%); } }
+.fabric-wave svg { display: block; width: 200%; height: 100%; }
+.fabric-wave .wave-move { animation: wave-x 14s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .fabric-wave .wave-move { animation: none; } }
+
 /* Link underline sweep */
 .link-sweep { position: relative; }
 .link-sweep::after {

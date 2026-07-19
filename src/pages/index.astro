@@ -46,11 +46,11 @@ const marquee = ['Wash', 'Fold', 'Dry Clean', 'Press', 'Shoe Spa', 'Home Linens'
       radial-gradient(760px 760px at 46% 128%, rgba(127,178,176,.28), transparent 60%),
       linear-gradient(158deg, #0f302d 0%, #0b201f 58%, #081615 100%);"
   >
-    <!-- Floating cloud orbs -->
+    <!-- Floating cloud orbs (parallax wrappers + drift animation) -->
     <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
-      <div class="absolute -left-24 top-24 h-72 w-72 rounded-full bg-[#7fb2b0]/25 blur-3xl [animation:drift_16s_ease-in-out_infinite]"></div>
-      <div class="absolute right-[-6rem] top-40 h-96 w-96 rounded-full bg-[#4f8a93]/30 blur-3xl [animation:float_13s_ease-in-out_infinite]"></div>
-      <div class="absolute bottom-[-8rem] left-1/3 h-80 w-80 rounded-full bg-[#bfe0dd]/15 blur-3xl [animation:drift_20s_ease-in-out_infinite]"></div>
+      <div data-parallax="0.12" class="absolute -left-24 top-24"><div class="h-72 w-72 rounded-full bg-[#7fb2b0]/25 blur-3xl [animation:drift_16s_ease-in-out_infinite]"></div></div>
+      <div data-parallax="0.22" class="absolute right-[-6rem] top-40"><div class="h-96 w-96 rounded-full bg-[#4f8a93]/30 blur-3xl [animation:float_13s_ease-in-out_infinite]"></div></div>
+      <div data-parallax="0.08" class="absolute bottom-[-8rem] left-1/3"><div class="h-80 w-80 rounded-full bg-[#bfe0dd]/15 blur-3xl [animation:drift_20s_ease-in-out_infinite]"></div></div>
     </div>
 
     <!-- Masthead line -->
@@ -89,7 +89,7 @@ const marquee = ['Wash', 'Fold', 'Dry Clean', 'Press', 'Shoe Spa', 'Home Linens'
         {
           stats.map(([n, label]) => (
             <div>
-              <p class="font-display text-[length:var(--step-2)] font-semibold text-white">{n}</p>
+              <p class="font-display text-[length:var(--step-2)] font-semibold text-white" data-count={n}>{n}</p>
               <p class="mt-1 text-[0.68rem] uppercase tracking-[0.2em] text-white/50">{label}</p>
             </div>
           ))
@@ -129,34 +129,62 @@ const marquee = ['Wash', 'Fold', 'Dry Clean', 'Press', 'Shoe Spa', 'Home Linens'
     </div>
   </div>
 
-  <!-- ── Services index ───────────────────────────────────── -->
-  <section id="index" class="mx-auto max-w-site px-5 py-20 md:py-28">
-    <div class="flex items-end justify-between gap-6">
-      <div>
-        <p class="eyebrow">The services</p>
-        <h2 class="mt-4 font-display text-[length:var(--step-4)] font-semibold">Six ways we care</h2>
-      </div>
-      <a href="/pricing" class="link-sweep hidden shrink-0 pb-2 text-sm uppercase tracking-[0.14em] text-muted md:block">All pricing →</a>
+  <!-- Fabric wave divider (ink → paper) -->
+  <div class="fabric-wave h-14 overflow-hidden bg-ink md:h-24" aria-hidden="true">
+    <div class="wave-move flex h-full w-[200%]">
+      <svg class="h-full w-1/2" viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="rgb(var(--c-paper))" d="M0,64 C360,128 360,8 720,64 C1080,120 1080,8 1440,64 L1440,120 L0,120 Z"></path></svg>
+      <svg class="h-full w-1/2" viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="rgb(var(--c-paper))" d="M0,64 C360,128 360,8 720,64 C1080,120 1080,8 1440,64 L1440,120 L0,120 Z"></path></svg>
     </div>
+  </div>
 
-    <div class="mt-12 border-t border-line">
-      {
-        services.map((s) => (
-          <a href="/pricing" class="group grid grid-cols-[auto_1fr_auto] items-center gap-5 border-b border-line py-6 transition-colors hover:bg-surface md:gap-10 md:py-8">
-            <span class="font-display text-lg text-muted transition-colors group-hover:text-ochre md:text-2xl">{s.n}</span>
-            <div class="flex flex-col md:flex-row md:items-baseline md:gap-8">
-              <h3 class="font-display text-[length:var(--step-3)] font-medium transition-transform duration-500 ease-smooth group-hover:translate-x-2">{s.title}</h3>
-              <p class="mt-1 max-w-sm text-sm text-muted md:mt-0">{s.desc}</p>
-            </div>
-            <div class="flex items-center gap-4">
-              <span class="grid h-16 w-16 place-items-center overflow-hidden rounded-full bg-paper opacity-0 transition-all duration-500 ease-smooth group-hover:opacity-100 md:h-20 md:w-20">
-                <img src={s.img} alt="" class="h-full w-full scale-90 object-contain p-2 transition-transform duration-500 group-hover:scale-100" loading="lazy" />
-              </span>
-              <span class="text-accent transition-transform duration-300 group-hover:translate-x-1">→</span>
-            </div>
+  <!-- ── Services: pinned horizontal cloth gallery ────────── -->
+  <section id="index" data-hscroll class="relative bg-paper">
+    <div class="sticky top-0 flex h-screen flex-col overflow-hidden">
+      <div class="mx-auto flex w-full max-w-site items-end justify-between px-5 pb-6 pt-12">
+        <div>
+          <p class="eyebrow">The services</p>
+          <h2 class="mt-3 font-display text-[length:var(--step-4)] font-semibold">Six ways we care</h2>
+        </div>
+        <p class="hidden items-center gap-2 text-xs uppercase tracking-[0.2em] text-muted md:flex">
+          Scroll <span class="text-accent">→</span>
+        </p>
+      </div>
+
+      <div class="track-scroll flex flex-1 items-center" data-drag>
+        <div data-hscroll-track class="flex items-stretch gap-5 px-5 pb-10 will-change-transform">
+          {
+            services.map((s) => (
+              <a
+                href="/pricing"
+                class="group relative flex h-[60vh] w-[82vw] shrink-0 flex-col justify-between overflow-hidden rounded-3xl border border-line bg-surface p-7 transition-shadow duration-500 hover:shadow-lift sm:w-[52vw] lg:w-[32vw]"
+              >
+                <div class="flex items-start justify-between">
+                  <span class="font-display text-2xl text-muted transition-colors group-hover:text-accent">{s.n}</span>
+                  <span class="text-accent transition-transform duration-300 group-hover:translate-x-1">→</span>
+                </div>
+                <div class="grid flex-1 place-items-center py-6">
+                  <div class="grid h-full w-full place-items-center rounded-2xl bg-[rgb(var(--c-sky))]">
+                    <img src={s.img} alt={s.title} class="h-[62%] w-[62%] object-contain transition-transform duration-700 ease-smooth group-hover:scale-110 group-hover:-rotate-2" loading="lazy" />
+                  </div>
+                </div>
+                <div>
+                  <h3 class="font-display text-[length:var(--step-3)] font-medium">{s.title}</h3>
+                  <p class="mt-2 max-w-xs text-sm text-muted">{s.desc}</p>
+                </div>
+              </a>
+            ))
+          }
+          <a
+            href="/pricing"
+            class="group grid h-[60vh] w-[82vw] shrink-0 place-items-center rounded-3xl bg-accent p-7 text-center text-white sm:w-[42vw] lg:w-[24vw]"
+          >
+            <span>
+              <span class="block font-display text-[length:var(--step-3)] font-medium">See full pricing</span>
+              <span class="mt-3 inline-block text-2xl transition-transform duration-300 group-hover:translate-x-2">→</span>
+            </span>
           </a>
-        ))
-      }
+        </div>
+      </div>
     </div>
   </section>
 
@@ -167,8 +195,8 @@ const marquee = ['Wash', 'Fold', 'Dry Clean', 'Press', 'Shoe Spa', 'Home Linens'
       <h2 class="mt-4 max-w-xl font-display text-[length:var(--step-4)] font-semibold">Three steps to fresh</h2>
       <div class="mt-14 grid gap-12 md:grid-cols-3 md:gap-8">
         {
-          steps.map(([n, title, body]) => (
-            <div class="relative">
+          steps.map(([n, title, body], i) => (
+            <div class="relative" data-reveal style={`--i:${i}`}>
               <span class="font-display text-[length:var(--step-5)] italic leading-none text-line">{n}</span>
               <h3 class="mt-3 font-display text-[length:var(--step-2)] font-medium">{title}</h3>
               <p class="mt-3 max-w-xs text-muted">{body}</p>
@@ -182,7 +210,7 @@ const marquee = ['Wash', 'Fold', 'Dry Clean', 'Press', 'Shoe Spa', 'Home Linens'
   <!-- ── Pricing preview ──────────────────────────────────── -->
   <section class="border-t border-line">
     <div class="mx-auto grid max-w-site gap-10 px-5 py-20 md:grid-cols-[1fr_1.2fr] md:py-28">
-      <div>
+      <div data-reveal="left">
         <p class="eyebrow">Transparent by default</p>
         <h2 class="mt-4 font-display text-[length:var(--step-4)] font-semibold">Live pricing, no surprises</h2>
         <p class="mt-5 max-w-sm text-muted">Rates straight from our catalog. Final price confirmed at pickup, GST-inclusive.</p>
@@ -190,7 +218,7 @@ const marquee = ['Wash', 'Fold', 'Dry Clean', 'Press', 'Shoe Spa', 'Home Linens'
           Browse full catalog
         </a>
       </div>
-      <div class="divide-y divide-line border-y border-line">
+      <div class="divide-y divide-line border-y border-line" data-reveal="right">
         {
           previewItems.length > 0 ? (
             previewItems.map((it) => (
@@ -209,33 +237,35 @@ const marquee = ['Wash', 'Fold', 'Dry Clean', 'Press', 'Shoe Spa', 'Home Linens'
     </div>
   </section>
 
-  <!-- ── Voices ───────────────────────────────────────────── -->
-  <section class="border-t border-line bg-surface">
-    <div class="mx-auto max-w-site px-5 py-20 md:py-28">
-      <p class="eyebrow">In their words</p>
-      <div class="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-3">
-        {
-          [
-            ['They handle my clothes like their own. My silks have never looked better.', 'Ananya R.', 'Bandra'],
-            ['Morning pickup, back the same evening. The two-hour return is real.', 'Karan M.', 'Powai'],
-            ['Switched from my local dhobi and never looked back. Worth every rupee.', 'Priya S.', 'Andheri'],
-          ].map(([quote, name, area]) => (
-            <figure>
-              <p class="text-ochre">✦</p>
-              <blockquote class="mt-4 font-display text-[length:var(--step-1)] italic leading-snug">“{quote}”</blockquote>
-              <figcaption class="mt-5 text-sm uppercase tracking-[0.14em] text-muted">
-                {name} · {area}
-              </figcaption>
-            </figure>
-          ))
-        }
-      </div>
+  <!-- ── Voices: draggable slider ─────────────────────────── -->
+  <section class="border-t border-line bg-surface py-20 md:py-28">
+    <div class="mx-auto flex max-w-site items-end justify-between px-5">
+      <p class="eyebrow" data-reveal>In their words</p>
+      <p class="hidden text-xs uppercase tracking-[0.2em] text-muted md:block">Drag →</p>
+    </div>
+    <div data-drag class="mt-10 flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-4">
+      {
+        [
+          ['They handle my clothes like their own. My silks have never looked better.', 'Ananya R.', 'Bandra'],
+          ['Morning pickup, back the same evening. The two-hour return is real.', 'Karan M.', 'Powai'],
+          ['Switched from my local dhobi and never looked back. Worth every rupee.', 'Priya S.', 'Andheri'],
+          ['The finish on my formal shirts is better than the dry cleaner I used for years.', 'Rohan D.', 'Worli'],
+        ].map(([quote, name, area]) => (
+          <figure class="flex min-w-[82%] snap-start flex-col justify-between rounded-3xl border border-line bg-paper p-8 sm:min-w-[52%] lg:min-w-[34%]">
+            <div>
+              <p class="text-2xl text-ochre">✦</p>
+              <blockquote class="mt-5 font-display text-[length:var(--step-2)] italic leading-snug">“{quote}”</blockquote>
+            </div>
+            <figcaption class="mt-8 text-sm uppercase tracking-[0.14em] text-muted">{name} · {area}</figcaption>
+          </figure>
+        ))
+      }
     </div>
   </section>
 
   <!-- ── CTA ──────────────────────────────────────────────── -->
   <section class="mx-auto max-w-site px-5 py-20 md:py-28">
-    <div class="relative overflow-hidden rounded-3xl bg-accent px-8 py-16 text-center text-white md:py-24">
+    <div data-reveal="scale" class="relative overflow-hidden rounded-3xl bg-accent px-8 py-16 text-center text-white md:py-24">
       <p class="text-[0.8rem] uppercase tracking-[0.22em] text-white/60">First wash on us</p>
       <h2 class="mx-auto mt-5 max-w-2xl font-display text-[length:var(--step-4)] font-semibold text-white">
         Your finest fabrics deserve a finer wash
@@ -245,4 +275,8 @@ const marquee = ['Wash', 'Fold', 'Dry Clean', 'Press', 'Shoe Spa', 'Home Linens'
       </a>
     </div>
   </section>
+
+  <script>
+    import '../scripts/motion.ts';
+  </script>
 </Layout>
