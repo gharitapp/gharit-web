@@ -1,0 +1,44 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// Answers grounded in Gharit's Terms & Conditions (GST-inclusive pricing,
+// pickup assessment, 7-day insurance claims, background-verified partners).
+const faqs = [
+  ['How does pickup and delivery work?', 'Schedule a pickup in the app and our background-verified delivery partner collects your items at your door. We clean, then deliver back on your chosen window.'],
+  ['How is pricing decided?', 'Final pricing, category and service type are determined at pickup by authorized personnel, based on size, fabric, weight and condition. Prices are final and GST-inclusive; any additional charges are communicated after inspection.'],
+  ['What services do you offer?', 'Laundry (wash & fold), dry cleaning, ironing/press, shoe cleaning, home linens and stain removal — via scheduled pickup and delivery, subject to availability in your area.'],
+  ['How fast is delivery?', 'Committed timelines are shared at pickup. Average delivery is around 2 hours for eligible services, subject to traffic, weather and force majeure.'],
+  ['What if an item is damaged?', 'Insured articles are eligible for reimbursement with 15% annual depreciation. Claims must be reported within 7 days of delivery. Coverage requires explicit opt-in.'],
+  ['When and how do I pay?', 'Payment is due within 7 days after your first order. Terms may extend based on your history. We accept in-app payments.'],
+  ['Do you serve my area?', 'We operate across Mumbai and are expanding. Serviceability depends on your location — check availability in the app.'],
+];
+---
+
+<Layout
+  title="Gharit — FAQ"
+  description="Answers about Gharit pickup and delivery, pricing, turnaround, insurance and coverage."
+>
+  <section class="mx-auto max-w-3xl px-5 py-16">
+    <p class="text-sm font-medium text-accent">FAQ</p>
+    <h1 class="mt-3 text-[length:var(--step-4)] font-semibold">Frequently asked questions</h1>
+    <p class="mt-4 text-muted">Everything you need to know before your first order.</p>
+
+    <div class="mt-10 divide-y divide-line rounded-2xl border border-line bg-surface">
+      {
+        faqs.map(([q, a]) => (
+          <details class="group px-5 py-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium">
+              {q}
+              <span class="text-accent transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-muted">{a}</p>
+          </details>
+        ))
+      }
+    </div>
+
+    <p class="mt-8 text-sm text-muted">
+      Still have a question? <a href="/support" class="text-accent hover:underline">Contact support</a>.
+    </p>
+  </section>
+</Layout>

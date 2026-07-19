@@ -1,0 +1,50 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const perks = [
+  ['Real ownership', 'Small team, big surface area. Your work ships and matters.'],
+  ['Build the category', 'Premium laundry logistics is being invented here — help define it.'],
+  ['Care, inside out', 'The way we treat garments is the way we treat people.'],
+];
+---
+
+<Layout
+  title="Gharit — Careers"
+  description="Join Gharit and help build premium laundry logistics for Mumbai."
+>
+  <section class="mx-auto max-w-[var(--maxw)] px-5 py-16">
+    <p class="text-sm font-medium text-accent">Careers</p>
+    <h1 class="mt-3 max-w-2xl text-[length:var(--step-4)] font-semibold">
+      Build the future of fabric care
+    </h1>
+    <p class="mt-5 max-w-xl text-[length:var(--step-1)] text-muted">
+      We're a WIZNIGHT company building premium laundry logistics in Mumbai.
+      If you care about craft and customers, we'd love to hear from you.
+    </p>
+
+    <div class="mt-10 grid gap-5 md:grid-cols-3">
+      {
+        perks.map(([title, body]) => (
+          <div class="rounded-2xl border border-line bg-surface p-6">
+            <h3 class="font-display text-lg font-semibold">{title}</h3>
+            <p class="mt-2 text-sm text-muted">{body}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="mt-12 rounded-2xl border border-line bg-surface p-8">
+      <h2 class="font-display text-[length:var(--step-2)] font-semibold">No open role that fits?</h2>
+      <p class="mt-2 max-w-lg text-muted">
+        We're always glad to meet people who care about what we're building.
+        Tell us how you'd help.
+      </p>
+      <a
+        href="mailto:support@gharitapp.com?subject=Careers%20at%20Gharit"
+        class="mt-6 inline-block rounded-full bg-accent px-6 py-3 font-medium text-white shadow-soft transition-colors hover:bg-accent-strong"
+      >
+        Get in touch
+      </a>
+    </div>
+  </section>
+</Layout>

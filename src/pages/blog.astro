@@ -1,0 +1,37 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// Blog index. Posts are placeholders until real content is added — wire to a
+// CMS or markdown collection later (see spec E2 note). Kept honest: no fake
+// article bodies, just topics we plan to cover.
+const topics = [
+  ['Fabric care', 'How to make your favourite clothes last longer.'],
+  ['Behind the scenes', 'How Gharit cleans, tracks and delivers with care.'],
+  ['City guides', 'Laundry, dry cleaning and garment care across Mumbai.'],
+];
+---
+
+<Layout
+  title="Gharit — Blog"
+  description="Fabric-care tips and stories from Gharit."
+>
+  <section class="mx-auto max-w-[var(--maxw)] px-5 py-16">
+    <p class="text-sm font-medium text-accent">Blog</p>
+    <h1 class="mt-3 text-[length:var(--step-4)] font-semibold">Stories & fabric-care tips</h1>
+    <p class="mt-4 max-w-xl text-muted">
+      Fresh writing on caring for what you wear. New posts coming soon.
+    </p>
+
+    <div class="mt-10 grid gap-5 md:grid-cols-3">
+      {
+        topics.map(([title, body]) => (
+          <div class="rounded-2xl border border-line bg-surface p-6">
+            <span class="text-xs font-medium uppercase tracking-wide text-accent">Coming soon</span>
+            <h3 class="mt-3 font-display text-lg font-semibold">{title}</h3>
+            <p class="mt-2 text-sm text-muted">{body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</Layout>

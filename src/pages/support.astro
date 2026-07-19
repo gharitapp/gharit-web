@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const stats = [
+  ['2 min', 'Avg response'],
+  ['98%', 'Resolution rate'],
+  ['24/7', 'Available'],
+];
+const channels = [
+  ['📧', 'Email support', 'Detailed inquiries and follow-ups.', 'support@gharitapp.com', 'mailto:support@gharitapp.com'],
+  ['💬', 'In-app chat', 'Fastest way to reach us — right inside the Gharit app.', 'Open the app', '/'],
+  ['📄', 'FAQ', 'Quick answers to common questions.', 'Browse FAQ', '/faq'],
+];
+---
+
+<Layout
+  title="Gharit — Support"
+  description="Get help with your Gharit orders. Email, in-app chat, and FAQ. 24/7 support, 2-minute average response."
+>
+  <section class="mx-auto max-w-[var(--maxw)] px-5 py-16">
+    <p class="text-sm font-medium text-accent">Support</p>
+    <h1 class="mt-3 text-[length:var(--step-4)] font-semibold">We're here to help</h1>
+    <p class="mt-5 max-w-xl text-[length:var(--step-1)] text-muted">
+      Instant answers and personalized solutions from our dedicated support team.
+    </p>
+
+    <div class="mt-8 grid grid-cols-3 gap-4">
+      {
+        stats.map(([n, label]) => (
+          <div class="rounded-2xl border border-line bg-surface px-4 py-6 text-center">
+            <p class="font-display text-[length:var(--step-2)] font-semibold text-accent">{n}</p>
+            <p class="mt-1 text-xs text-muted">{label}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-[var(--maxw)] px-5 pb-16">
+    <h2 class="text-[length:var(--step-2)] font-semibold">Get in touch</h2>
+    <p class="mt-2 text-muted">Choose your preferred channel.</p>
+    <div class="mt-8 grid gap-5 md:grid-cols-3">
+      {
+        channels.map(([icon, title, desc, cta, href]) => (
+          <a href={href} class="group rounded-2xl border border-line bg-surface p-6 transition-all hover:-translate-y-0.5 hover:shadow-lift">
+            <div class="text-2xl">{icon}</div>
+            <h3 class="mt-3 font-display text-lg font-semibold">{title}</h3>
+            <p class="mt-1 text-sm text-muted">{desc}</p>
+            <p class="mt-4 text-sm font-medium text-accent group-hover:underline">{cta} →</p>
+          </a>
+        ))
+      }
+    </div>
+    <p class="mt-8 text-sm text-muted">Support hours: Mon–Sat, 9am–7pm · Mumbai, India</p>
+  </section>
+</Layout>

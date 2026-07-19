@@ -1,0 +1,64 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// Terms & Conditions — ported verbatim from the legacy privacy-policy.html.
+// Compliance-sensitive: do NOT reword. Update only when Legal updates the source.
+const lastUpdated = 'February 7, 2026';
+const sections = [
+  ['Scope of Services', 'Laundry, dry-cleaning, ironing, and garment-care via scheduled pickup/delivery. Subject to availability and location constraints. Pickup assessment is final and binding.'],
+  ['Orders & Assessment', 'Category selection based on size, textile, fabric, weight, and condition. Prices final and GST-inclusive. Additional charges communicated post-inspection.'],
+  ['Insurance & Claims', 'Insured articles eligible for reimbursement with 15% annual depreciation. Claims must be reported within 7 days of delivery. No coverage without explicit opt-in.'],
+  ['Limitations', 'Not liable for chemical processing discoloration. Customer responsible for valuables in pockets. Liability limited to service value with depreciation applied.'],
+  ['Delivery', 'Committed timelines subject to traffic, weather, and force majeure. No liability for delays. Delivery partners are background-verified and professionally trained.'],
+  ['Payment', 'Payment due 7 days after first order. Terms extendable based on relationship history. Credit limits adjustable without prior notice.'],
+];
+---
+
+<Layout
+  title="Gharit — Terms & Conditions"
+  description="Terms & Conditions governing the use of Gharit — Premium Laundry Service, a WIZNIGHT company."
+>
+  <section class="mx-auto max-w-3xl px-5 py-16">
+    <h1 class="text-[length:var(--step-3)] font-semibold">Terms &amp; Conditions</h1>
+    <p class="mt-2 text-sm text-muted">Last updated {lastUpdated} · Gharit — A WIZNIGHT Company</p>
+
+    <div class="prose mt-10 space-y-8">
+      <div>
+        <h2 class="font-display text-xl font-semibold">Introduction</h2>
+        <p class="mt-3 text-sm leading-relaxed text-muted">
+          These Terms &amp; Conditions ("T&amp;C") govern the use of services provided
+          by Gharit – Premium Laundry Service ("Gharit", "Company", "we", "our",
+          "us"). Legal Name: WIZNIGHT. By placing an order, scheduling a pickup, or
+          using the Gharit mobile application, website, or services, you ("Customer",
+          "you") agree to be bound by these Terms &amp; Conditions along with our
+          Privacy Policy.
+        </p>
+      </div>
+
+      {
+        sections.map(([title, body]) => (
+          <div>
+            <h2 class="font-display text-xl font-semibold">{title}</h2>
+            <p class="mt-3 text-sm leading-relaxed text-muted">{body}</p>
+          </div>
+        ))
+      }
+
+      <div>
+        <h2 class="font-display text-xl font-semibold">Terms Modifications &amp; Governing Law</h2>
+        <p class="mt-3 text-sm leading-relaxed text-muted">
+          Gharit reserves the right to modify these Terms &amp; Conditions at any
+          time. Continued use constitutes acceptance of revised terms. Governed by
+          laws of India with exclusive jurisdiction in Mumbai courts.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-display text-xl font-semibold">Customer Support</h2>
+        <p class="mt-3 text-sm leading-relaxed text-muted">
+          Via Gharit App Chat Support · support@gharitapp.com · Mumbai, India
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>

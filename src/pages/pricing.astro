@@ -1,0 +1,161 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { fetchPricing, type PricingData } from '../lib/pricing';
+
+// Pre-render the catalog at build time for instant first paint + SEO. The client
+// script below re-hydrates interactivity (tabs, service filter, search) and
+// re-fetches live in case prices changed since build.
+let data: PricingData | null = null;
+try {
+  data = await fetchPricing();
+} catch {
+  data = null;
+}
+const initial = JSON.stringify(data);
+---
+
+<Layout
+  title="Gharit — Pricing"
+  description="Transparent, live pricing for wash & fold, dry cleaning, ironing and more. Browse by category and service."
+>
+  <section class="mx-auto max-w-[var(--maxw)] px-5 py-14">
+    <h1 class="text-[length:var(--step-4)] font-semibold">Transparent pricing</h1>
+    <p class="mt-3 max-w-xl text-muted">
+      Live rates from our catalog. Final pricing is confirmed at pickup based on
+      fabric, size and condition. GST-inclusive.
+    </p>
+
+    <!-- Controls -->
+    <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div id="gp-tabs" class="flex flex-wrap gap-2" role="tablist" aria-label="Categories"></div>
+      <div class="flex items-center gap-3">
+        <label class="sr-only" for="gp-service">Service</label>
+        <select
+          id="gp-service"
+          class="rounded-full border border-line bg-surface px-4 py-2 text-sm"
+        ></select>
+        <div class="relative">
+          <input
+            id="gp-search"
+            type="search"
+            placeholder="Search items…"
+            class="w-44 rounded-full border border-line bg-surface px-4 py-2 text-sm outline-none focus:border-accent sm:w-56"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Results -->
+    <div id="gp-status" class="mt-8 text-sm text-muted" hidden></div>
+    <div id="gp-grid" class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+  </section>
+
+  <script
+    is:inline
+    define:vars={{ initial, api: 'https://api.gharitapp.com/v1/articles' }}
+  >
+    // Vanilla client explorer — no framework. Renders from build-time data,
+    // then refreshes from the live API. Mirrors the legacy renderer's ordering.
+    (() => {
+      const SERVICE_ORDER = ['IRONING','DRY_CLEANING','WET_CLEANING','ROLL_PRESS','PETROL_WASH','CUSTOM'];
+      const CAT_ORDER = ['MENS','WOMENS','KIDS','SHOES','BAGS','HOUSEHOLDS'];
+      const CAT_LABELS = { MENS:"Men's", WOMENS:"Women's", KIDS:'Kids', SHOES:'Shoes', BAGS:'Bags', HOUSEHOLDS:'Household' };
+
+      const $tabs = document.getElementById('gp-tabs');
+      const $service = document.getElementById('gp-service');
+      const $search = document.getElementById('gp-search');
+      const $grid = document.getElementById('gp-grid');
+      const $status = document.getElementById('gp-status');
+
+      let state = { data: null, cat: '', service: '', q: '' };
+
+      function transform(api) {
+        const serviceMap = api.serviceMap || {};
+        const seen = {};
+        api.articles.forEach((a) => (a.articlePricing || []).forEach((p) => (seen[p.serviceType] = true)));
+        const serviceTypes = SERVICE_ORDER.filter((k) => seen[k] && serviceMap[k]);
+        const byCategory = {};
+        api.articles.forEach((a) => {
+          const cat = a.category || 'OTHER';
+          (byCategory[cat] ||= []).push({
+            name: a.name, img: a.imageURL || null,
+            desc: (a.description || '').trim().replace(/\n/g, ' '),
+            pricing: Object.fromEntries((a.articlePricing || []).map((p) => [p.serviceType, p.amount])),
+          });
+        });
+        const categories = CAT_ORDER.filter((id) => byCategory[id] && byCategory[id].length)
+          .map((id) => ({ id, label: CAT_LABELS[id] || id }));
+        Object.keys(byCategory).forEach((id) => {
+          if (!CAT_ORDER.includes(id)) categories.push({ id, label: CAT_LABELS[id] || id });
+        });
+        return { serviceTypes, serviceMap, categories, byCategory };
+      }
+
+      function directImg(u) {
+        if (!u) return 'https://placehold.co/120x120?text=%20';
+        if (u.includes('github.com') && u.includes('/blob/'))
+          return u.replace('github.com', 'raw.githubusercontent.com').replace('/blob/', '/');
+        return u;
+      }
+
+      function renderTabs() {
+        $tabs.innerHTML = state.data.categories.map((c) => {
+          const active = c.id === state.cat;
+          return `<button role="tab" data-cat="${c.id}" aria-selected="${active}" class="rounded-full px-4 py-2 text-sm transition-colors ${active ? 'bg-accent text-white' : 'border border-line bg-surface text-muted hover:border-accent'}">${c.label}</button>`;
+        }).join('');
+      }
+
+      function renderService() {
+        $service.innerHTML = state.data.serviceTypes
+          .map((s) => `<option value="${s}"${s === state.service ? ' selected' : ''}>${state.data.serviceMap[s] || s}</option>`)
+          .join('');
+      }
+
+      function renderGrid() {
+        const q = state.q.trim().toLowerCase();
+        let items = [];
+        const cats = q ? state.data.categories : state.data.categories.filter((c) => c.id === state.cat);
+        cats.forEach((c) => (state.data.byCategory[c.id] || []).forEach((it) => {
+          if (!q || it.name.toLowerCase().includes(q)) items.push(it);
+        }));
+        if (!items.length) {
+          $grid.innerHTML = `<p class="col-span-full rounded-xl border border-line bg-surface px-4 py-8 text-center text-sm text-muted">No items match “${state.q}”.</p>`;
+          return;
+        }
+        $grid.innerHTML = items.map((it) => {
+          const price = it.pricing[state.service];
+          return `<div class="flex items-center gap-3 rounded-xl border border-line bg-surface p-3">
+            <img src="${directImg(it.img)}" alt="" width="48" height="48" class="h-12 w-12 shrink-0 rounded-lg object-cover" loading="lazy" />
+            <div class="min-w-0 flex-1"><p class="truncate text-sm font-medium">${it.name}</p>${it.desc ? `<p class="truncate text-xs text-muted">${it.desc}</p>` : ''}</div>
+            <span class="shrink-0 font-medium text-accent">${price != null ? '₹' + price : '—'}</span>
+          </div>`;
+        }).join('');
+      }
+
+      function renderAll() { renderTabs(); renderService(); renderGrid(); }
+
+      function setData(d) {
+        if (!d || !d.categories.length) { $status.hidden = false; $status.textContent = 'Pricing is temporarily unavailable. Please try again shortly.'; return; }
+        $status.hidden = true;
+        state.data = d;
+        if (!state.cat) state.cat = d.categories[0].id;
+        if (!state.service) state.service = d.serviceTypes[0] || '';
+        renderAll();
+      }
+
+      // Events
+      $tabs.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-cat]'); if (!b) return;
+        state.cat = b.dataset.cat; state.q = ''; $search.value = ''; renderAll();
+      });
+      $service.addEventListener('change', () => { state.service = $service.value; renderGrid(); });
+      let t; $search.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { state.q = $search.value; renderGrid(); }, 120); });
+
+      // Boot from build-time data, then refresh live.
+      try { const boot = JSON.parse(initial); if (boot) setData(boot); } catch {}
+      fetch(api).then((r) => r.json()).then((j) => setData(transform(j))).catch(() => {
+        if (!state.data) { $status.hidden = false; $status.textContent = 'Pricing is temporarily unavailable. Please try again shortly.'; }
+      });
+    })();
+  </script>
+</Layout>

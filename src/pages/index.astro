@@ -55,6 +55,25 @@ const previewService = pricing?.serviceTypes[0];
     </div>
   </section>
 
+  <!-- Stats band -->
+  <section class="border-y border-line bg-surface">
+    <div class="mx-auto grid max-w-[var(--maxw)] grid-cols-2 divide-x divide-line px-5 md:grid-cols-4">
+      {
+        [
+          ['50K+', 'Deliveries'],
+          ['98%', 'Happy customers'],
+          ['2 hr', 'Avg. delivery'],
+          ['24/7', 'Support'],
+        ].map(([n, label]) => (
+          <div class="px-4 py-8 text-center">
+            <p class="font-display text-[length:var(--step-3)] font-semibold text-accent">{n}</p>
+            <p class="mt-1 text-sm text-muted">{label}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
   <!-- Services -->
   <section id="services" class="mx-auto max-w-[var(--maxw)] px-5 py-12">
     <h2 class="text-[length:var(--step-3)] font-semibold">Laundry that fits your life</h2>
@@ -117,6 +136,28 @@ const previewService = pricing?.serviceTypes[0];
         </p>
       )
     }
+  </section>
+
+  <!-- Social proof -->
+  <section class="mx-auto max-w-[var(--maxw)] px-5 py-12">
+    <h2 class="text-[length:var(--step-3)] font-semibold">Loved across Mumbai</h2>
+    <div class="mt-8 grid gap-5 md:grid-cols-3">
+      {
+        [
+          ['They handle my clothes like their own. My silks have never looked better.', 'Ananya R.', 'Bandra'],
+          ['Pickup in the morning, back the same evening. The 2-hour delivery is real.', 'Karan M.', 'Powai'],
+          ['Switched from my local dhobi and never looked back. Worth every rupee.', 'Priya S.', 'Andheri'],
+        ].map(([quote, name, area]) => (
+          <figure class="rounded-2xl border border-line bg-surface p-6 shadow-soft">
+            <div class="mb-3 text-accent" aria-hidden="true">★★★★★</div>
+            <blockquote class="text-sm leading-relaxed">“{quote}”</blockquote>
+            <figcaption class="mt-4 text-sm font-medium">
+              {name} <span class="font-normal text-muted">· {area}</span>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
   </section>
 
   <!-- CTA -->
