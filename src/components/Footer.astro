@@ -1,0 +1,81 @@
+---
+const year = new Date().getFullYear();
+const cols = [
+  {
+    title: 'Services',
+    links: [
+      { href: '/pricing', label: 'Wash & Fold' },
+      { href: '/pricing', label: 'Dry Cleaning' },
+      { href: '/pricing', label: 'Press & Steam' },
+      { href: '/pricing', label: 'Shoe Spa' },
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      { href: '/about-us', label: 'About us' },
+      { href: '/careers', label: 'Careers' },
+      { href: '/blog', label: 'Blog' },
+      { href: '/faq', label: 'FAQ' },
+    ],
+  },
+  {
+    title: 'Legal',
+    links: [
+      { href: '/privacy-policy', label: 'Privacy' },
+      { href: '/support', label: 'Support' },
+      { href: '/delete-account', label: 'Delete account' },
+    ],
+  },
+];
+---
+
+<footer class="mt-24 border-t border-line bg-surface">
+  <div
+    class="mx-auto grid max-w-[var(--maxw)] gap-10 px-5 py-14 sm:grid-cols-2 md:grid-cols-4"
+  >
+    <div>
+      <div class="flex items-center gap-2.5">
+        <img
+          src="/images/gharit-logo-transparent.png"
+          alt="Gharit"
+          width="28"
+          height="28"
+          class="h-7 w-7"
+        />
+        <span class="font-display text-lg font-semibold">Gharit</span>
+      </div>
+      <p class="mt-3 max-w-xs text-sm text-muted">
+        Care for every fabric. Premium laundry, picked up and delivered fresh.
+      </p>
+    </div>
+
+    {
+      cols.map((col) => (
+        <div>
+          <h3 class="font-display text-sm font-semibold text-ink">{col.title}</h3>
+          <ul class="mt-4 space-y-2.5">
+            {col.links.map((l) => (
+              <li>
+                <a
+                  href={l.href}
+                  class="text-sm text-muted transition-colors hover:text-accent"
+                >
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+  <div class="border-t border-line">
+    <div
+      class="mx-auto flex max-w-[var(--maxw)] flex-col items-center justify-between gap-2 px-5 py-6 text-xs text-muted sm:flex-row"
+    >
+      <p>© {year} Gharit. All rights reserved.</p>
+      <p>Made with care in India.</p>
+    </div>
+  </div>
+</footer>

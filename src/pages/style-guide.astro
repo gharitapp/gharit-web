@@ -1,0 +1,75 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// Design-system gallery (acceptance E1.3). Renders tokens in light + dark so the
+// palette and type scale can be reviewed at a glance. Not linked in nav.
+const swatches = [
+  ['bg', 'Background'],
+  ['surface', 'Surface'],
+  ['ink', 'Ink'],
+  ['muted', 'Muted'],
+  ['line', 'Line'],
+  ['accent', 'Accent'],
+  ['accent-strong', 'Accent strong'],
+  ['sand', 'Sand'],
+];
+const steps = ['--step-1', '--step-2', '--step-3', '--step-4', '--step-5'];
+---
+
+<Layout title="Gharit — Style Guide">
+  <div class="mx-auto max-w-[var(--maxw)] space-y-14 px-5 py-16">
+    <div>
+      <h1 class="text-[length:var(--step-4)] font-semibold">Style guide</h1>
+      <p class="mt-2 text-muted">Design tokens. Toggle the header switch to check dark mode.</p>
+    </div>
+
+    <section>
+      <h2 class="mb-4 text-[length:var(--step-2)] font-semibold">Color</h2>
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
+        {
+          swatches.map(([token, label]) => (
+            <div class="overflow-hidden rounded-xl border border-line">
+              <div class="h-20" style={`background: rgb(var(--c-${token}))`} />
+              <div class="bg-surface px-3 py-2">
+                <p class="text-sm font-medium">{label}</p>
+                <p class="text-xs text-muted">--c-{token}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section>
+      <h2 class="mb-4 text-[length:var(--step-2)] font-semibold">Type scale</h2>
+      <div class="space-y-3">
+        {
+          steps.map((s) => (
+            <p class="font-display font-semibold" style={`font-size: var(${s})`}>
+              Care for every fabric <span class="font-sans text-sm font-normal text-muted">{s}</span>
+            </p>
+          ))
+        }
+      </div>
+    </section>
+
+    <section>
+      <h2 class="mb-4 text-[length:var(--step-2)] font-semibold">Buttons & cards</h2>
+      <div class="flex flex-wrap items-center gap-3">
+        <button class="rounded-full bg-accent px-6 py-3 font-medium text-white shadow-soft transition-colors hover:bg-accent-strong">Primary</button>
+        <button class="rounded-full border border-line bg-surface px-6 py-3 font-medium transition-colors hover:border-accent">Secondary</button>
+        <span class="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs text-muted"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Badge</span>
+      </div>
+      <div class="mt-4 grid gap-4 sm:grid-cols-2">
+        <div class="rounded-2xl border border-line bg-surface p-6 shadow-soft">
+          <h3 class="font-display text-lg font-semibold">Soft card</h3>
+          <p class="mt-1 text-sm text-muted">shadow-soft, border-line, radius-2xl.</p>
+        </div>
+        <div class="rounded-2xl border border-line bg-surface p-6 shadow-lift">
+          <h3 class="font-display text-lg font-semibold">Lifted card</h3>
+          <p class="mt-1 text-sm text-muted">shadow-lift on hover states.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>

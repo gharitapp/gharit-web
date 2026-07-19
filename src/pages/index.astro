@@ -1,0 +1,132 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { fetchPricing, type PricingData } from '../lib/pricing';
+
+// Live pricing preview, fetched at build time. Falls back gracefully if the API
+// is unreachable during the build — the page still renders without the preview.
+let pricing: PricingData | null = null;
+try {
+  pricing = await fetchPricing();
+} catch {
+  pricing = null;
+}
+
+const services = [
+  { title: 'Wash & Fold', img: '/assets/Wash_Fold_Everyday.png', desc: 'Everyday laundry, fresh and folded.' },
+  { title: 'Dry Cleaning', img: '/assets/Dry_Cleaning_Premium_Care.png', desc: 'Premium care for delicate fabrics.' },
+  { title: 'Press & Steam', img: '/assets/Press_Steam.png', desc: 'Crisp, wrinkle-free finish.' },
+  { title: 'Shoe Spa', img: '/assets/Shoe_Cleaning_Sneaker_Spa.png', desc: 'Sneaker and shoe cleaning.' },
+  { title: 'Home Linens', img: '/assets/Home Linens_Bedding_Bath.png', desc: 'Bedding, bath and beyond.' },
+  { title: 'Stain Removal', img: '/assets/Stain_Removal.png', desc: 'Tough stains, gone.' },
+];
+
+const steps = [
+  { n: '01', title: 'Schedule a pickup', body: 'Book in seconds from the app. We come to your door.' },
+  { n: '02', title: 'We clean with care', body: 'Every fabric handled by its own right process.' },
+  { n: '03', title: 'Delivered fresh', body: 'Back to you, clean and folded, on your schedule.' },
+];
+
+// A few live items for the preview strip (first category).
+const previewItems = pricing?.byCategory[pricing.categories[0]?.id]?.slice(0, 6) ?? [];
+const previewService = pricing?.serviceTypes[0];
+---
+
+<Layout>
+  <!-- Hero -->
+  <section class="mx-auto max-w-[var(--maxw)] px-5 pt-16 pb-10 md:pt-24">
+    <p class="mb-4 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs text-muted">
+      <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
+      First wash free · pickup at your door
+    </p>
+    <h1 class="max-w-3xl text-[length:var(--step-5)] font-semibold text-ink">
+      Care for every fabric.
+    </h1>
+    <p class="mt-5 max-w-xl text-[length:var(--step-1)] text-muted">
+      Premium laundry and dry-clean, picked up and delivered fresh. Wash & fold,
+      dry cleaning, press, shoe spa, and more.
+    </p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="/pricing" class="rounded-full bg-accent px-6 py-3 font-medium text-white shadow-soft transition-colors hover:bg-accent-strong">
+        See pricing
+      </a>
+      <a href="#services" class="rounded-full border border-line bg-surface px-6 py-3 font-medium text-ink transition-colors hover:border-accent">
+        How it works
+      </a>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="mx-auto max-w-[var(--maxw)] px-5 py-12">
+    <h2 class="text-[length:var(--step-3)] font-semibold">Laundry that fits your life</h2>
+    <p class="mt-2 text-muted">One service for every kind of fabric.</p>
+    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        services.map((s) => (
+          <a href="/pricing" class="group rounded-2xl border border-line bg-surface p-5 shadow-soft transition-all duration-300 ease-smooth hover:-translate-y-0.5 hover:shadow-lift">
+            <div class="mb-4 grid h-40 place-items-center overflow-hidden rounded-xl bg-bg">
+              <img src={s.img} alt={s.title} class="h-full w-full object-contain p-4 transition-transform duration-500 ease-smooth group-hover:scale-105" loading="lazy" />
+            </div>
+            <h3 class="font-display text-lg font-semibold">{s.title}</h3>
+            <p class="mt-1 text-sm text-muted">{s.desc}</p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="mx-auto max-w-[var(--maxw)] px-5 py-12">
+    <div class="grid gap-6 md:grid-cols-3">
+      {
+        steps.map((st) => (
+          <div class="rounded-2xl border border-line bg-surface p-6">
+            <span class="font-display text-3xl font-semibold text-accent">{st.n}</span>
+            <h3 class="mt-3 text-lg font-semibold">{st.title}</h3>
+            <p class="mt-1 text-sm text-muted">{st.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Live pricing preview -->
+  <section class="mx-auto max-w-[var(--maxw)] px-5 py-12">
+    <div class="flex items-end justify-between gap-4">
+      <div>
+        <h2 class="text-[length:var(--step-3)] font-semibold">Transparent pricing</h2>
+        <p class="mt-2 text-muted">Live prices, straight from our catalog.</p>
+      </div>
+      <a href="/pricing" class="hidden shrink-0 text-sm text-accent hover:underline sm:block">View all →</a>
+    </div>
+
+    {
+      previewItems.length > 0 ? (
+        <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {previewItems.map((it) => (
+            <div class="flex items-center justify-between rounded-xl border border-line bg-surface px-4 py-3">
+              <span class="text-sm">{it.name}</span>
+              {previewService && it.pricing[previewService] != null && (
+                <span class="font-medium text-accent">₹{it.pricing[previewService]}</span>
+              )}
+            </div>
+          ))}
+        </div>
+      ) : (
+        <p class="mt-6 rounded-xl border border-line bg-surface px-4 py-6 text-sm text-muted">
+          Live pricing loads on the pricing page.
+        </p>
+      )
+    }
+  </section>
+
+  <!-- CTA -->
+  <section class="mx-auto max-w-[var(--maxw)] px-5 py-16">
+    <div class="rounded-2xl bg-accent px-8 py-14 text-center text-white shadow-lift">
+      <h2 class="text-[length:var(--step-3)] font-semibold text-white">Your first wash is on us</h2>
+      <p class="mx-auto mt-3 max-w-md text-white/80">Download the app and schedule a pickup in seconds.</p>
+      <a href="/pricing" class="mt-7 inline-block rounded-full bg-white px-6 py-3 font-medium text-accent transition-transform hover:scale-[1.02]">
+        Get started
+      </a>
+    </div>
+  </section>
+</Layout>

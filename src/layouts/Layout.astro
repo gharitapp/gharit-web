@@ -1,0 +1,46 @@
+---
+import '../styles/tokens.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Hide chrome for full-bleed pages like the TV dashboard. */
+  bare?: boolean;
+}
+
+const {
+  title = 'Gharit — Premium Laundry Delivered',
+  description = 'Premium laundry and dry-clean pickup and delivery. Wash & fold, dry cleaning, press, shoe spa, home linens and stain removal — cared for and delivered fresh.',
+  bare = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/images/gharit-logo-transparent.png" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <!-- Set theme before paint to avoid a flash. -->
+    <script is:inline>
+      (() => {
+        const t = localStorage.getItem('gharit-theme');
+        if (t) document.documentElement.dataset.theme = t;
+      })();
+    </script>
+  </head>
+  <body>
+    {!bare && <Header />}
+    <main>
+      <slot />
+    </main>
+    {!bare && <Footer />}
+  </body>
+</html>

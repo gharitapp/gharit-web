@@ -1,0 +1,91 @@
+/*
+  Gharit design tokens — the single source of truth for color, type, spacing.
+  Premium fabric-care feel: warm off-white base, one deep teal accent, warm sand
+  support. Light + dark aware via [data-theme]; falls back to OS preference.
+
+  Colors are stored as space-separated RGB channels so Tailwind's <alpha-value>
+  syntax (rgb(var(--c-bg) / 0.5)) works.
+*/
+
+:root {
+  /* Light (default) */
+  --c-bg: 251 249 245; /* #FBF9F5 warm off-white */
+  --c-surface: 255 255 255; /* #FFFFFF */
+  --c-ink: 28 25 23; /* #1C1917 near-black warm */
+  --c-muted: 107 101 92; /* #6B655C */
+  --c-line: 232 227 219; /* #E8E3DB hairline */
+  --c-accent: 18 86 79; /* #12564F deep teal */
+  --c-accent-strong: 11 63 58; /* #0B3F3A hover/pressed */
+  --c-sand: 224 196 156; /* #E0C49C warm sand */
+
+  /* Type scale (fluid) */
+  --step--1: clamp(0.83rem, 0.8rem + 0.15vw, 0.9rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+  --step-1: clamp(1.2rem, 1.1rem + 0.5vw, 1.44rem);
+  --step-2: clamp(1.44rem, 1.28rem + 0.8vw, 1.94rem);
+  --step-3: clamp(1.73rem, 1.5rem + 1.2vw, 2.6rem);
+  --step-4: clamp(2.07rem, 1.72rem + 1.8vw, 3.5rem);
+  --step-5: clamp(2.49rem, 1.95rem + 2.7vw, 4.7rem);
+
+  --radius: 1rem;
+  --maxw: 72rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --c-bg: 20 17 14; /* #14110E */
+    --c-surface: 30 26 22; /* #1E1A16 */
+    --c-ink: 245 241 234; /* #F5F1EA */
+    --c-muted: 168 161 153; /* #A8A199 */
+    --c-line: 47 41 35; /* #2F2923 */
+    --c-accent: 74 176 163; /* #4AB0A3 brighter teal for dark */
+    --c-accent-strong: 108 199 187; /* #6CC7BB */
+    --c-sand: 224 196 156;
+  }
+}
+
+:root[data-theme='dark'] {
+  --c-bg: 20 17 14;
+  --c-surface: 30 26 22;
+  --c-ink: 245 241 234;
+  --c-muted: 168 161 153;
+  --c-line: 47 41 35;
+  --c-accent: 74 176 163;
+  --c-accent-strong: 108 199 187;
+  --c-sand: 224 196 156;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: rgb(var(--c-bg));
+  color: rgb(var(--c-ink));
+  font-family:
+    'Inter', system-ui, -apple-system, sans-serif;
+  font-size: var(--step-0);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+a { color: inherit; }
+
+::selection {
+  background: rgb(var(--c-accent) / 0.2);
+}
