@@ -1,91 +1,138 @@
 /*
-  Gharit design tokens — the single source of truth for color, type, spacing.
-  Premium fabric-care feel: warm off-white base, one deep teal accent, warm sand
-  support. Light + dark aware via [data-theme]; falls back to OS preference.
+  Gharit — "The Fabric Atelier" design system.
+  Concept: a premium textile house. Warm bone paper, deep ultramarine ink (a nod
+  to laundry bluing — the indigo used to whiten linen), marigold spark for Mumbai
+  warmth. Editorial, tactile, unmistakable. Light + dark aware.
 
-  Colors are stored as space-separated RGB channels so Tailwind's <alpha-value>
-  syntax (rgb(var(--c-bg) / 0.5)) works.
+  Colors are space-separated RGB channels so Tailwind's <alpha-value> works.
 */
 
 :root {
-  /* Light (default) */
-  --c-bg: 251 249 245; /* #FBF9F5 warm off-white */
-  --c-surface: 255 255 255; /* #FFFFFF */
-  --c-ink: 28 25 23; /* #1C1917 near-black warm */
-  --c-muted: 107 101 92; /* #6B655C */
-  --c-line: 232 227 219; /* #E8E3DB hairline */
-  --c-accent: 18 86 79; /* #12564F deep teal */
-  --c-accent-strong: 11 63 58; /* #0B3F3A hover/pressed */
-  --c-sand: 224 196 156; /* #E0C49C warm sand */
+  /* Light — warm paper */
+  --c-paper: 244 237 225; /* #F4EDE1 bone */
+  --c-surface: 251 247 239; /* #FBF7EF card */
+  --c-ink: 30 26 22; /* #1E1A16 warm near-black */
+  --c-muted: 111 101 88; /* #6F6558 */
+  --c-line: 220 210 193; /* #DCD2C1 hairline */
+  --c-accent: 42 45 122; /* #2A2D7A ultramarine ink */
+  --c-accent-strong: 31 34 96; /* #1F2260 */
+  --c-ochre: 209 133 43; /* #D1852B marigold */
 
-  /* Type scale (fluid) */
-  --step--1: clamp(0.83rem, 0.8rem + 0.15vw, 0.9rem);
-  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
-  --step-1: clamp(1.2rem, 1.1rem + 0.5vw, 1.44rem);
-  --step-2: clamp(1.44rem, 1.28rem + 0.8vw, 1.94rem);
-  --step-3: clamp(1.73rem, 1.5rem + 1.2vw, 2.6rem);
-  --step-4: clamp(2.07rem, 1.72rem + 1.8vw, 3.5rem);
-  --step-5: clamp(2.49rem, 1.95rem + 2.7vw, 4.7rem);
+  /* Fluid type scale — wide range for editorial drama */
+  --step--1: clamp(0.8rem, 0.77rem + 0.14vw, 0.875rem);
+  --step-0: clamp(1rem, 0.95rem + 0.22vw, 1.125rem);
+  --step-1: clamp(1.2rem, 1.08rem + 0.55vw, 1.5rem);
+  --step-2: clamp(1.5rem, 1.28rem + 1vw, 2.15rem);
+  --step-3: clamp(1.95rem, 1.6rem + 1.6vw, 3.1rem);
+  --step-4: clamp(2.6rem, 2rem + 2.7vw, 4.6rem);
+  --step-5: clamp(3.4rem, 2.4rem + 4.6vw, 7rem);
+  --step-6: clamp(4.4rem, 2.8rem + 7vw, 10rem);
 
-  --radius: 1rem;
-  --maxw: 72rem;
+  --maxw: 78rem;
+  --ease: cubic-bezier(0.19, 1, 0.22, 1);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --c-bg: 20 17 14; /* #14110E */
-    --c-surface: 30 26 22; /* #1E1A16 */
-    --c-ink: 245 241 234; /* #F5F1EA */
-    --c-muted: 168 161 153; /* #A8A199 */
-    --c-line: 47 41 35; /* #2F2923 */
-    --c-accent: 74 176 163; /* #4AB0A3 brighter teal for dark */
-    --c-accent-strong: 108 199 187; /* #6CC7BB */
-    --c-sand: 224 196 156;
+    --c-paper: 18 17 23; /* #121117 indigo-black */
+    --c-surface: 26 25 33; /* #1A1921 */
+    --c-ink: 242 236 224; /* #F2ECE0 */
+    --c-muted: 166 156 140; /* #A69C8C */
+    --c-line: 44 42 56; /* #2C2A38 */
+    --c-accent: 154 158 246; /* #9A9EF6 brightened for dark */
+    --c-accent-strong: 183 186 250;
+    --c-ochre: 233 172 82; /* #E9AC52 */
   }
 }
-
 :root[data-theme='dark'] {
-  --c-bg: 20 17 14;
-  --c-surface: 30 26 22;
-  --c-ink: 245 241 234;
-  --c-muted: 168 161 153;
-  --c-line: 47 41 35;
-  --c-accent: 74 176 163;
-  --c-accent-strong: 108 199 187;
-  --c-sand: 224 196 156;
+  --c-paper: 18 17 23;
+  --c-surface: 26 25 33;
+  --c-ink: 242 236 224;
+  --c-muted: 166 156 140;
+  --c-line: 44 42 56;
+  --c-accent: 154 158 246;
+  --c-accent-strong: 183 186 250;
+  --c-ochre: 233 172 82;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+*, *::before, *::after { box-sizing: border-box; }
 
-html {
-  scroll-behavior: smooth;
-  -webkit-text-size-adjust: 100%;
-}
+html { -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 body {
   margin: 0;
-  background: rgb(var(--c-bg));
+  background-color: rgb(var(--c-paper));
   color: rgb(var(--c-ink));
-  font-family:
-    'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
   font-size: var(--step-0);
-  line-height: 1.6;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-h1, h2, h3 {
-  font-family: 'Fraunces', Georgia, serif;
-  line-height: 1.1;
+/* Paper grain — a faint fixed texture over everything for tactility. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.045;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+:root[data-theme='dark'] body::before { mix-blend-mode: screen; opacity: 0.06; }
+
+h1, h2, h3, h4 {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-weight: 500;
+  line-height: 1.02;
   letter-spacing: -0.02em;
+  font-optical-sizing: auto;
+}
+
+a { color: inherit; text-decoration: none; }
+::selection { background: rgb(var(--c-accent) / 0.22); }
+
+/* Editorial helpers */
+.eyebrow {
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: var(--step--1);
   font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgb(var(--c-muted));
 }
+.rule { height: 1px; background: rgb(var(--c-line)); }
 
-a { color: inherit; }
-
-::selection {
-  background: rgb(var(--c-accent) / 0.2);
+/* Staggered page-load reveal */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(1.2rem); }
+  to { opacity: 1; transform: translateY(0); }
 }
+.reveal { opacity: 0; animation: rise 0.9s var(--ease) forwards; }
+@media (prefers-reduced-motion: reduce) { .reveal { animation: none; opacity: 1; } }
+
+/* Marquee */
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: marquee 32s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+
+/* Link underline sweep */
+.link-sweep { position: relative; }
+.link-sweep::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: -2px;
+  width: 100%; height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s var(--ease);
+}
+.link-sweep:hover::after { transform: scaleX(1); transform-origin: left; }

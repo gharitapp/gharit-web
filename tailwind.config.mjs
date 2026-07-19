@@ -4,33 +4,33 @@ export default {
   darkMode: ['class', ':root[data-theme="dark"]'],
   theme: {
     extend: {
-      // Tokens are CSS custom properties (see src/styles/tokens.css) so light/
-      // dark switch without recompiling. Tailwind classes reference the vars.
+      // Class names kept stable; values point at the "Fabric Atelier" tokens
+      // (src/styles/tokens.css) so light/dark switch without recompiling.
       colors: {
-        bg: 'rgb(var(--c-bg) / <alpha-value>)',
+        bg: 'rgb(var(--c-paper) / <alpha-value>)',
+        paper: 'rgb(var(--c-paper) / <alpha-value>)',
         surface: 'rgb(var(--c-surface) / <alpha-value>)',
         ink: 'rgb(var(--c-ink) / <alpha-value>)',
         muted: 'rgb(var(--c-muted) / <alpha-value>)',
         line: 'rgb(var(--c-line) / <alpha-value>)',
         accent: 'rgb(var(--c-accent) / <alpha-value>)',
         'accent-strong': 'rgb(var(--c-accent-strong) / <alpha-value>)',
-        sand: 'rgb(var(--c-sand) / <alpha-value>)',
+        ochre: 'rgb(var(--c-ochre) / <alpha-value>)',
+        sand: 'rgb(var(--c-ochre) / <alpha-value>)',
       },
       fontFamily: {
-        sans: ['"Inter var"', 'Inter', 'system-ui', 'sans-serif'],
-        display: ['"Fraunces"', 'Georgia', 'serif'],
+        display: ['Fraunces', 'Georgia', 'serif'],
+        sans: ['"Instrument Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
-      borderRadius: {
-        xl: '1rem',
-        '2xl': '1.5rem',
-      },
+      borderRadius: { xl: '0.9rem', '2xl': '1.4rem', '3xl': '2rem' },
       boxShadow: {
-        soft: '0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -12px rgb(0 0 0 / 0.12)',
-        lift: '0 2px 4px rgb(0 0 0 / 0.05), 0 20px 40px -16px rgb(0 0 0 / 0.18)',
+        soft: '0 1px 2px rgb(20 17 12 / 0.05), 0 10px 30px -18px rgb(20 17 12 / 0.25)',
+        lift: '0 2px 6px rgb(20 17 12 / 0.06), 0 30px 60px -28px rgb(20 17 12 / 0.35)',
       },
       transitionTimingFunction: {
-        smooth: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        smooth: 'cubic-bezier(0.19, 1, 0.22, 1)',
       },
+      maxWidth: { site: 'var(--maxw)' },
     },
   },
   plugins: [],

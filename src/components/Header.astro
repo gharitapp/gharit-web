@@ -1,41 +1,41 @@
 ---
-// Shared site header. Defined ONCE — replaces the per-file header duplication
-// in the legacy *.html pages. Nav mirrors the existing site.
+// Editorial masthead. Defined once; replaces the per-file header duplication in
+// the legacy pages.
 const links = [
   { href: '/pricing', label: 'Pricing' },
-  { href: '/about-us', label: 'About' },
+  { href: '/about-us', label: 'Atelier' },
   { href: '/faq', label: 'FAQ' },
-  { href: '/blog', label: 'Blog' },
+  { href: '/blog', label: 'Journal' },
   { href: '/support', label: 'Support' },
 ];
 const path = Astro.url.pathname;
 ---
 
-<header
-  class="sticky top-0 z-50 border-b border-line/70 bg-bg/80 backdrop-blur-md"
->
+<div class="border-b border-line/70 bg-ink text-paper">
   <div
-    class="mx-auto flex h-16 max-w-[var(--maxw)] items-center justify-between gap-4 px-5"
+    class="mx-auto flex max-w-site items-center justify-between px-5 py-1.5 text-[0.68rem] uppercase tracking-[0.2em] text-paper/70"
   >
-    <a href="/" class="flex items-center gap-2.5" aria-label="Gharit home">
-      <img
-        src="/images/gharit-logo-transparent.png"
-        alt="Gharit"
-        width="32"
-        height="32"
-        class="h-8 w-8"
-      />
-      <span class="font-display text-xl font-semibold tracking-tight">Gharit</span>
+    <span>Premium laundry · Mumbai</span>
+    <span class="hidden sm:inline">First wash free · pickup at your door</span>
+    <span>Mon–Sat · 9–7</span>
+  </div>
+</div>
+
+<header class="sticky top-0 z-50 border-b border-line bg-paper/85 backdrop-blur-md">
+  <div class="mx-auto flex h-[4.5rem] max-w-site items-center justify-between gap-6 px-5">
+    <a href="/" class="group flex items-baseline gap-0.5" aria-label="Gharit home">
+      <span class="font-display text-[1.7rem] font-semibold leading-none tracking-tight">Gharit</span>
+      <span class="h-1.5 w-1.5 translate-y-[-0.15rem] rounded-full bg-ochre transition-transform group-hover:scale-125"></span>
     </a>
 
-    <nav class="hidden items-center gap-7 md:flex" aria-label="Primary">
+    <nav class="hidden items-center gap-8 md:flex" aria-label="Primary">
       {
         links.map((l) => (
           <a
             href={l.href}
             class:list={[
-              'text-sm transition-colors hover:text-accent',
-              path === l.href ? 'text-accent' : 'text-muted',
+              'link-sweep text-[0.82rem] uppercase tracking-[0.16em] transition-colors',
+              path === l.href ? 'text-accent' : 'text-muted hover:text-ink',
             ]}
           >
             {l.label}
@@ -44,18 +44,18 @@ const path = Astro.url.pathname;
       }
     </nav>
 
-    <div class="flex items-center gap-2">
+    <div class="flex items-center gap-2.5">
       <button
         id="theme-toggle"
         type="button"
         aria-label="Toggle dark mode"
-        class="grid h-9 w-9 place-items-center rounded-full border border-line text-muted transition-colors hover:text-accent"
+        class="grid h-9 w-9 place-items-center rounded-full border border-line text-muted transition-colors hover:border-accent hover:text-accent"
       >
-        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
       </button>
       <a
         href="/pricing"
-        class="rounded-full bg-accent px-4 py-2 text-sm font-medium text-white shadow-soft transition-colors hover:bg-accent-strong"
+        class="hidden rounded-full bg-accent px-5 py-2.5 text-[0.82rem] uppercase tracking-[0.14em] text-white transition-colors hover:bg-accent-strong sm:inline-block"
       >
         Get a quote
       </a>
@@ -64,8 +64,7 @@ const path = Astro.url.pathname;
 </header>
 
 <script>
-  const btn = document.getElementById('theme-toggle');
-  btn?.addEventListener('click', () => {
+  document.getElementById('theme-toggle')?.addEventListener('click', () => {
     const root = document.documentElement;
     const current =
       root.dataset.theme ||
