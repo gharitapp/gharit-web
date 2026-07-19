@@ -1,0 +1,7 @@
+/* Tailwind entry. We keep applyBaseStyles:false in astro.config so the
+   integration doesn't auto-inject a second copy — these three directives are
+   the single source of Tailwind's output. tokens.css (imported after) layers
+   our design variables + custom base on top of preflight. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
