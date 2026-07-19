@@ -8,15 +8,17 @@
 */
 
 :root {
-  /* Light — warm paper */
-  --c-paper: 244 237 225; /* #F4EDE1 bone */
-  --c-surface: 251 247 239; /* #FBF7EF card */
-  --c-ink: 30 26 22; /* #1E1A16 warm near-black */
-  --c-muted: 111 101 88; /* #6F6558 */
-  --c-line: 220 210 193; /* #DCD2C1 hairline */
-  --c-accent: 42 45 122; /* #2A2D7A ultramarine ink */
-  --c-accent-strong: 31 34 96; /* #1F2260 */
-  --c-ochre: 209 133 43; /* #D1852B marigold */
+  /* Light — clean cloud neutral, anchored on the brand teal (#538994) */
+  --c-paper: 240 241 237; /* #F0F1ED soft cloud */
+  --c-surface: 250 250 247; /* #FAFAF7 card */
+  --c-ink: 22 33 31; /* #16211F teal-charcoal */
+  --c-muted: 92 105 103; /* #5C6967 teal-gray */
+  --c-line: 210 216 213; /* #D2D8D5 hairline */
+  --c-accent: 79 138 147; /* #4F8A93 brand teal */
+  --c-accent-strong: 44 90 97; /* #2C5A61 deep teal */
+  --c-ochre: 127 178 176; /* #7FB2B0 teal haze (light spark) */
+  --c-deep: 12 39 37; /* #0C2725 hero dark teal */
+  --c-sky: 220 233 231; /* #DCE9E7 light teal tint */
 
   /* Fluid type scale — wide range for editorial drama */
   --step--1: clamp(0.8rem, 0.77rem + 0.14vw, 0.875rem);
@@ -34,25 +36,29 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --c-paper: 18 17 23; /* #121117 indigo-black */
-    --c-surface: 26 25 33; /* #1A1921 */
-    --c-ink: 242 236 224; /* #F2ECE0 */
-    --c-muted: 166 156 140; /* #A69C8C */
-    --c-line: 44 42 56; /* #2C2A38 */
-    --c-accent: 154 158 246; /* #9A9EF6 brightened for dark */
-    --c-accent-strong: 183 186 250;
-    --c-ochre: 233 172 82; /* #E9AC52 */
+    --c-paper: 11 24 23; /* #0B1817 teal-black */
+    --c-surface: 17 32 30; /* #11201E */
+    --c-ink: 236 239 234; /* #ECEFEA */
+    --c-muted: 150 168 165; /* #96A8A5 */
+    --c-line: 40 56 53; /* #283835 */
+    --c-accent: 111 178 179; /* #6FB2B3 brightened teal */
+    --c-accent-strong: 138 197 196;
+    --c-ochre: 111 178 179;
+    --c-deep: 8 20 19;
+    --c-sky: 20 40 38;
   }
 }
 :root[data-theme='dark'] {
-  --c-paper: 18 17 23;
-  --c-surface: 26 25 33;
-  --c-ink: 242 236 224;
-  --c-muted: 166 156 140;
-  --c-line: 44 42 56;
-  --c-accent: 154 158 246;
-  --c-accent-strong: 183 186 250;
-  --c-ochre: 233 172 82;
+  --c-paper: 11 24 23;
+  --c-surface: 17 32 30;
+  --c-ink: 236 239 234;
+  --c-muted: 150 168 165;
+  --c-line: 40 56 53;
+  --c-accent: 111 178 179;
+  --c-accent-strong: 138 197 196;
+  --c-ochre: 111 178 179;
+  --c-deep: 8 20 19;
+  --c-sky: 20 40 38;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -122,6 +128,19 @@ a { color: inherit; text-decoration: none; }
   animation: marquee 32s linear infinite;
 }
 @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+
+/* Floating atmosphere (hero cloud orbs) */
+@keyframes float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -22px, 0); }
+}
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(24px, 14px, 0) scale(1.06); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-\[spin_28s_linear_infinite\] { animation: none !important; }
+}
 
 /* Link underline sweep */
 .link-sweep { position: relative; }
