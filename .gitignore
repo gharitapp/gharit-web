@@ -9,3 +9,7 @@ dist/
 # IDE
 .idea/
 .vscode/
+
+# Claude: personal files
+CLAUDE.local.md
+.claude/settings.local.json
