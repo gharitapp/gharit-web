@@ -1,3 +1,6 @@
 {
-  "autoMemoryDirectory": "~/.claude/gharit-memory"
+  "autoMemoryDirectory": "~/.claude/gharit-memory",
+  "enabledPlugins": {
+    "gharit@gharit": true
+  }
 }
